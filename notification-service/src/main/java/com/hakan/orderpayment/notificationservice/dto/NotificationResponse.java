@@ -1,0 +1,1 @@
+package com.hakan.orderpayment.notificationservice.dto;import com.hakan.orderpayment.notificationservice.domain.NotificationStatus;import java.time.Instant;import java.util.UUID;public record NotificationResponse(UUID id, UUID orderId, String userEmail, String type, String message, NotificationStatus status, Instant createdAt) {}

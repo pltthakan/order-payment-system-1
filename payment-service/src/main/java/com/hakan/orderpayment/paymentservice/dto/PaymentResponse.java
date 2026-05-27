@@ -1,0 +1,1 @@
+package com.hakan.orderpayment.paymentservice.dto;import com.hakan.orderpayment.paymentservice.domain.PaymentStatus;import java.math.BigDecimal;import java.time.Instant;import java.util.UUID;public record PaymentResponse(UUID id, UUID orderId, String userEmail, BigDecimal amount, PaymentStatus status, String failureReason, Instant createdAt) {}

@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ops-config
+  namespace: order-payment-system
+data:
+  SPRING_PROFILES_ACTIVE: "k8s"
+  EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://eureka-server:8761/eureka/"
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres:5432/order_payment_db"
+  SPRING_DATASOURCE_USERNAME: "ops_user"
+  POSTGRES_HOST: "postgres"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "order_payment_db"
+  POSTGRES_USER: "ops_user"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+  KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+  APP_ADMIN_EMAIL: "admin@orderpayment.local"
+  JWT_EXPIRATION_MS: "86400000"
+  PAYMENT_MAX_SUCCESSFUL_AMOUNT: "50000"

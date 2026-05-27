@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+  namespace: order-payment-system
+  labels:
+    app: order-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+    spec:
+      containers:
+        - name: order-service
+          image: order-payment-system/order-service:0.0.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8084
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              valueFrom: { configMapKeyRef: { name: ops-config, key: SPRING_PROFILES_ACTIVE } }
+            - name: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE
+              valueFrom: { configMapKeyRef: { name: ops-config, key: EUREKA_CLIENT_SERVICEURL_DEFAULTZONE } }
+            - name: SPRING_DATASOURCE_URL
+              valueFrom: { configMapKeyRef: { name: ops-config, key: SPRING_DATASOURCE_URL } }
+            - name: SPRING_DATASOURCE_USERNAME
+              valueFrom: { configMapKeyRef: { name: ops-config, key: SPRING_DATASOURCE_USERNAME } }
+            - name: SPRING_DATASOURCE_PASSWORD
+              valueFrom: { secretKeyRef: { name: ops-secret, key: POSTGRES_PASSWORD } }
+            - name: REDIS_HOST
+              valueFrom: { configMapKeyRef: { name: ops-config, key: REDIS_HOST } }
+            - name: REDIS_PORT
+              valueFrom: { configMapKeyRef: { name: ops-config, key: REDIS_PORT } }
+            - name: KAFKA_BOOTSTRAP_SERVERS
+              valueFrom: { configMapKeyRef: { name: ops-config, key: KAFKA_BOOTSTRAP_SERVERS } }
+            - name: JWT_SECRET
+              valueFrom: { secretKeyRef: { name: ops-secret, key: JWT_SECRET } }
+            - name: JWT_EXPIRATION_MS
+              valueFrom: { configMapKeyRef: { name: ops-config, key: JWT_EXPIRATION_MS } }
+            - name: APP_ADMIN_EMAIL
+              valueFrom: { configMapKeyRef: { name: ops-config, key: APP_ADMIN_EMAIL } }
+            - name: APP_ADMIN_PASSWORD
+              valueFrom: { secretKeyRef: { name: ops-secret, key: APP_ADMIN_PASSWORD } }
+            - name: PAYMENT_MAX_SUCCESSFUL_AMOUNT
+              valueFrom: { configMapKeyRef: { name: ops-config, key: PAYMENT_MAX_SUCCESSFUL_AMOUNT } }
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8084
+            initialDelaySeconds: 35
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 8
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8084
+            initialDelaySeconds: 70
+            periodSeconds: 20
+            timeoutSeconds: 5
+            failureThreshold: 5
+          resources:
+            requests:
+              cpu: "150m"
+              memory: "384Mi"
+            limits:
+              cpu: "700m"
+              memory: "768Mi"
