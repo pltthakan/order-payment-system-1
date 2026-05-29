@@ -20,6 +20,10 @@ Java Backend Developer CV'si için hazırlanmış Kubernetes-first, event-driven
 - Swagger/OpenAPI
 - Prometheus + Grafana
 
+## Architecture
+<img width="1086" height="1448" alt="order-payment" src="https://github.com/user-attachments/assets/eb906a82-b48a-49fe-bb33-dcd0122fab66" />
+
+
 ## Servisler
 
 | Service | Port | Görev |
